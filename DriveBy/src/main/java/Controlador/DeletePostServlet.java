@@ -54,7 +54,7 @@ public class DeletePostServlet extends HttpServlet {
                     //response.sendRedirect("/DriveBy/profile");
                 }catch(SQLException e){
                     e.printStackTrace();
-                    dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                    dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                     dispatcher.forward(request, response);
                 }
             }

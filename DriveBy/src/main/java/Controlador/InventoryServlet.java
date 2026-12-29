@@ -103,7 +103,7 @@ public class InventoryServlet extends HttpServlet {
             
         } catch (IOException | ServletException e){
             e.printStackTrace();
-            RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            RequestDispatcher dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
     }

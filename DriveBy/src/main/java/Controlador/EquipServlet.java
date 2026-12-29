@@ -92,7 +92,7 @@ public class EquipServlet extends HttpServlet {
             newItem = ProductDB.getProduct(productID);
         } catch (SQLException ex) {
             ex.printStackTrace();
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
         
@@ -102,12 +102,12 @@ public class EquipServlet extends HttpServlet {
             newTransaction = TransactionDB.getPurchasedTransaction(productID, author.getUsername());
             } catch (SQLException s) {
                 s.printStackTrace(); //SQL EXCEPTION
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         if (newTransaction == null){
                  // NO LO HA COMPRADO -- LADRON INFORMATICO
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);   
         }
         
@@ -115,7 +115,9 @@ public class EquipServlet extends HttpServlet {
         if (newItem.getType() == 2){
             
             try {
-                InputStream media = new URL(newItem.getMedia()).openStream();
+                // MEDIA holds the image URL inside this app, e.g. /DriveBy/img/store/avatar-01.png
+                String path = newItem.getMedia().substring(request.getContextPath().length());
+                InputStream media = getServletContext().getResourceAsStream(path);
                 UserDB.updatePic(author, media);
             } catch (SQLException ex) {
                 Logger.getLogger(EquipServlet.class.getName()).log(Level.SEVERE, null, ex);

@@ -77,7 +77,6 @@
 
 				<a href="/DriveBy/inventory" class="image-button"><img class="store-button" src="/DriveBy/img/inventory.png"></a>
 				<a href="/DriveBy/dbchangeprofile.html"><img class="cp-button" src="/DriveBy/img/editpf2.png"></a>
-                               <a href="/DriveBy/loadimages">Cargar imagenes</a>
                                 <%}%>
                                 
 			</div>

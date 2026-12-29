@@ -75,7 +75,7 @@ public class EditProfileServlet extends HttpServlet {
             UserDB.updateUser(author);
         } catch (SQLException e) {
             e.printStackTrace();
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
 

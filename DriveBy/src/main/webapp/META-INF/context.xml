@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context path="/DriveBy">
-  <Resource auth="Container" driverClassName="org.apache.derby.jdbc.ClientDriver" factory="org.apache.tomcat.jdbc.pool.DataSourceFactory" initialSize="10" jdbcInterceptors="org.apache.tomcat.jdbc.pool.interceptor.ConnectionState; org.apache.tomcat.jdbc.pool.interceptor.StatementFinalizer" jmxEnabled="true" logAbandoned="true" maxActive="100" maxWait="10000" minEvictableIdleTimeMillis="30000" minIdle="10" name="jdbc/DriveBy" password="driveby" removeAbandoned="true" removeAbandonedTimeout="60" testOnBorrow="true" testOnReturn="false" testWhileIdle="true" timeBetweenEvictionRunsMillis="30000" type="javax.sql.DataSource" url="jdbc:derby://localhost:1527/DriveBy" username="driveby" validationInterval="30000" validationQuery="SELECT 1 FROM SYSIBM.SYSDUMMY1"/>
+  <!-- Embedded Derby. The database is created in the Tomcat folder on first start; see DatabaseInitializer. -->
+  <Resource name="jdbc/DriveBy" auth="Container" type="javax.sql.DataSource"
+            factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+            driverClassName="org.apache.derby.jdbc.EmbeddedDriver"
+            url="jdbc:derby:${catalina.base}/derby/DriveBy;create=true"
+            username="driveby" password="driveby"
+            initialSize="2" minIdle="2" maxActive="20" maxWait="10000"
+            testOnBorrow="true" validationInterval="30000" validationQuery="SELECT 1 FROM SYSIBM.SYSDUMMY1"
+            removeAbandoned="true" removeAbandonedTimeout="60" logAbandoned="true"
+            jdbcInterceptors="org.apache.tomcat.jdbc.pool.interceptor.ConnectionState; org.apache.tomcat.jdbc.pool.interceptor.StatementFinalizer"/>
 </Context>

@@ -55,7 +55,7 @@ public class DeleteCommentServlet extends HttpServlet {
             CommentDB.getComment(postID, username, date);
         }catch(SQLException e){
                     e.printStackTrace();
-                    dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                    dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                     dispatcher.forward(request, response);
                 }
         
@@ -67,7 +67,7 @@ public class DeleteCommentServlet extends HttpServlet {
                 //response.sendRedirect("/DriveBy/profile");
             }catch(SQLException e){
                 e.printStackTrace();
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         }

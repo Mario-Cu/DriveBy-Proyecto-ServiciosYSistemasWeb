@@ -54,7 +54,7 @@ public class PositiveVoteServlet extends HttpServlet {
             newVote = VoteDB.getVote(postID, author.getUsername());
         } catch (SQLException ex) {
             ex.printStackTrace();
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
         if (newVote == null) {
@@ -65,7 +65,7 @@ public class PositiveVoteServlet extends HttpServlet {
                 //response.sendRedirect("/DriveBy/main");
             } catch (SQLException s) {
                 s.printStackTrace();
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         } else {
@@ -83,7 +83,7 @@ public class PositiveVoteServlet extends HttpServlet {
 
             } catch (SQLException ex) {
                 ex.printStackTrace();
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         }

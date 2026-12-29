@@ -56,14 +56,14 @@ public class TransactionServlet extends HttpServlet {
             purchasedProduct = ProductDB.getProduct(productID);
         } catch (SQLException ex) {
             ex.printStackTrace();
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
 
         if (purchasedProduct == null) {
              // NO EXISTE PRODUCTO
              System.out.println("NO PRODUCTO");
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
             return;
         }
@@ -80,13 +80,13 @@ public class TransactionServlet extends HttpServlet {
             newTransaction = TransactionDB.getPurchasedTransaction(productID, author.getUsername());
             } catch (SQLException s) {
                 s.printStackTrace(); //SQL EXCEPTION
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
                 return;
             }
         if (newTransaction != null){
                  // YA COMPRADO
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
                 return;
         }
@@ -107,7 +107,7 @@ public class TransactionServlet extends HttpServlet {
             TransactionDB.addTransaction(newTransaction);
             } catch (SQLException s) {
                 s.printStackTrace(); //SQL EXCEPTION
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         

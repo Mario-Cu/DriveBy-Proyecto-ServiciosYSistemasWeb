@@ -14,9 +14,8 @@ Built by three students for the Web Services and Systems course (*Servicios y Si
 - Spend the points in the shop on avatars and profile frames, and equip them from your inventory.
 - Edit your profile and look at other drivers' profiles.
 
-| | |
-|---|---|
 | ![An alert with its photo, votes and comments](docs/screenshots/post.png) | ![A driver's profile with avatar, frame, points and alerts](docs/screenshots/profile.png) |
+|---|---|
 | An alert and its comments | A driver's profile |
 | ![Shop with frames and animated frames priced in points](docs/screenshots/store.png) | ![Form to publish a new alert](docs/screenshots/new-post.png) |
 | The points shop | Publishing an alert |

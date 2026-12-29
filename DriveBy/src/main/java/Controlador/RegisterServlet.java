@@ -5,7 +5,6 @@
 package Controlador;
 
 import Modelo.*;
-import static Modelo.ScriptImagenes.updateUser;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -84,7 +83,7 @@ public class RegisterServlet extends HttpServlet {
         String completeName = request.getParameter("completeName");
         String mail = request.getParameter("mail");
         String password = LoginServlet.calculateMd5Hash(request.getParameter("password"));
-        String confirmPassword = LoginServlet.calculateMd5Hash(request.getParameter("password"));
+        String confirmPassword = LoginServlet.calculateMd5Hash(request.getParameter("confirmPassword"));
         String assocCar = request.getParameter("car");
         String bio = request.getParameter("bio");
         

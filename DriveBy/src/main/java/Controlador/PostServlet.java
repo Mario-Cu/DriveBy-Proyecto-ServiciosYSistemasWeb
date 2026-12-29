@@ -70,7 +70,7 @@ public class PostServlet extends HttpServlet {
             String alertType = request.getParameter("alert_type");
             URL resource = null;
             switch(alertType){
-                case "Congestion de Trafico":
+                case "Congestión de tráfico":
                     resource = getServletContext().getResource("/img/trafficlogo.png");
                     break;
                 case "Obstaculo(Accidente,Obras,Desvio)":

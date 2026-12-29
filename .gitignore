@@ -1,0 +1,12 @@
+# Maven build, including the Tomcat and Derby database created by cargo:run
+target/
+
+# Derby databases created outside target/
+derby/
+derby.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+nbactions.xml

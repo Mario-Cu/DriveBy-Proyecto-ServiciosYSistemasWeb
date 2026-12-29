@@ -54,7 +54,7 @@ public class NegativeVoteServlet extends HttpServlet {
             newVote = VoteDB.getVote(postID, author.getUsername());
         } catch (SQLException ex) {
             ex.printStackTrace();
-            dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+            dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
             dispatcher.forward(request, response);
         }
         if (newVote == null) {
@@ -64,7 +64,7 @@ public class NegativeVoteServlet extends HttpServlet {
                 UserDB.updatePoints(UserDB.getUser(PostDB.getPost(postID).getUsername()), false, 10);
             } catch (SQLException s) {
                 s.printStackTrace();
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         } else {
@@ -80,7 +80,7 @@ public class NegativeVoteServlet extends HttpServlet {
                 }
             } catch (SQLException ex) {
                 ex.printStackTrace();
-                dispatcher = getServletContext().getRequestDispatcher("/dbstore.html");
+                dispatcher = getServletContext().getRequestDispatcher("/dbdefaulterror.html");
                 dispatcher.forward(request, response);
             }
         }
